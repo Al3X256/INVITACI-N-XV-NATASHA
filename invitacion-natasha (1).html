@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV Años · Natasha Anyelina Castillo Portillo • Glendy Beach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep:#0a5c5c;
+    --teal:#0f7a72;
+    --coral:#ff6f5e;
+    --gold:#ffbe3d;
+    --pink:#ff4f93;
+    --sand:#fff5e3;
+    --ink:#123331;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Quicksand', sans-serif;
+    color:var(--ink);
+    background:var(--sand);
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  .display{
+    font-family:'Yeseva One', serif;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:linear-gradient(180deg, #ffd77a 0%, #ffb15e 22%, #ff8a6a 42%, #ff6b6b 58%, #0f7a72 78%, #0a5c5c 100%);
+    overflow:hidden;
+    padding:2.5rem 1.5rem;
+  }
+
+  .sun{
+    position:absolute;
+    top:8%;
+    left:50%;
+    transform:translateX(-50%);
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff3c4, var(--gold) 60%, #ff9d4d 100%);
+    box-shadow:0 0 60px 20px rgba(255,190,61,0.55);
+    animation:sunrise 5s ease-out;
+  }
+  @keyframes sunrise{
+    from{transform:translateX(-50%) translateY(60px); opacity:0;}
+    to{transform:translateX(-50%) translateY(0); opacity:1;}
+  }
+
+  .waves{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:22%;
+    background:
+      radial-gradient(circle at 10% 60%, rgba(255,255,255,0.18) 0 30px, transparent 31px),
+      radial-gradient(circle at 40% 40%, rgba(255,255,255,0.15) 0 40px, transparent 41px),
+      radial-gradient(circle at 70% 65%, rgba(255,255,255,0.18) 0 25px, transparent 26px),
+      radial-gradient(circle at 90% 45%, rgba(255,255,255,0.15) 0 35px, transparent 36px);
+    opacity:0.7;
+  }
+
+  .palm{
+    position:absolute;
+    bottom:0;
+    font-size:9rem;
+    line-height:1;
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,0.15));
+    animation:sway 4.5s ease-in-out infinite;
+    user-select:none;
+  }
+  .palm-left{ left:-1.5rem; transform-origin:bottom center; animation-delay:0s;}
+  .palm-right{ right:-2rem; transform-origin:bottom center; transform:scaleX(-1); animation-delay:0.8s;}
+  @keyframes sway{
+    0%,100%{ transform:rotate(-3deg);}
+    50%{ transform:rotate(3deg);}
+  }
+  .palm-right{ animation-name:sway-r;}
+  @keyframes sway-r{
+    0%,100%{ transform:scaleX(-1) rotate(-3deg);}
+    50%{ transform:scaleX(-1) rotate(3deg);}
+  }
+
+  .flower{
+    position:absolute;
+    font-size:1.8rem;
+    opacity:0.9;
+    animation:float 6s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform:translateY(0) rotate(0deg);}
+    50%{ transform:translateY(-18px) rotate(12deg);}
+  }
+
+  .eyebrow{
+    position:relative;
+    z-index:2;
+    letter-spacing:0.45em;
+    font-size:0.85rem;
+    font-weight:700;
+    color:var(--ink);
+    text-transform:uppercase;
+    margin-bottom:0.8rem;
+    text-shadow:0 1px 6px rgba(255,255,255,0.4);
+  }
+
+  .hero h1{
+    position:relative;
+    z-index:2;
+    font-size:clamp(3.2rem, 11vw, 6.5rem);
+    color:#fff;
+    text-shadow:0 4px 18px rgba(10,60,55,0.35);
+    line-height:0.95;
+  }
+
+  .hero .sub{
+    position:relative;
+    z-index:2;
+    margin-top:0.9rem;
+    font-size:clamp(1.3rem, 4vw, 1.8rem);
+    font-weight:600;
+    color:#fff8ea;
+  }
+
+  .hero .aloha-tag{
+    position:relative;
+    z-index:2;
+    margin-top:2rem;
+    padding:0.55rem 1.6rem;
+    border:2px solid rgba(255,255,255,0.75);
+    border-radius:999px;
+    font-size:0.95rem;
+    letter-spacing:0.12em;
+    color:#fff;
+    text-transform:uppercase;
+    backdrop-filter:blur(2px);
+  }
+
+  .scroll-hint{
+    position:relative;
+    z-index:2;
+    margin-top:2.5rem;
+    font-size:1.6rem;
+    color:#fff;
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(10px);}
+  }
+
+  /* ---------- INVITE TEXT ---------- */
+  .invite{
+    max-width:640px;
+    margin:0 auto;
+    padding:5rem 1.5rem 3rem;
+    text-align:center;
+  }
+  .invite .kicker{
+    font-family:'Yeseva One', serif;
+    font-size:1.6rem;
+    color:var(--teal);
+    margin-bottom:1.2rem;
+  }
+  .invite p{
+    font-size:1.12rem;
+    line-height:1.75;
+    color:#2c4b47;
+  }
+  .invite p + p{ margin-top:1rem; }
+
+  .lei-divider{
+    display:flex;
+    justify-content:center;
+    gap:0.6rem;
+    margin:2.5rem auto;
+    font-size:1.5rem;
+  }
+  .lei-divider span:nth-child(odd){ color:var(--coral); }
+  .lei-divider span:nth-child(even){ color:var(--gold); }
+
+  /* ---------- DETAILS ---------- */
+  .details{
+    background:var(--teal-deep);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255,190,61,0.12), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(255,111,94,0.14), transparent 40%);
+    padding:4.5rem 1.5rem 5rem;
+  }
+  .details-grid{
+    max-width:920px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:1.6rem;
+  }
+  .card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius:20px;
+    padding:2.2rem 1.6rem;
+    text-align:center;
+    color:#fdf6e9;
+  }
+  .card .icon{
+    font-size:2.4rem;
+    margin-bottom:0.9rem;
+    display:block;
+  }
+  .card h3{
+    font-family:'Yeseva One', serif;
+    font-size:1.25rem;
+    color:var(--gold);
+    margin-bottom:0.6rem;
+    letter-spacing:0.02em;
+  }
+  .card p{
+    font-size:1rem;
+    line-height:1.55;
+    color:#eaf3f0;
+  }
+  .card .tag{
+    display:inline-block;
+    margin-top:0.8rem;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--coral);
+    font-weight:700;
+  }
+
+  .details-title{
+    text-align:center;
+    font-family:'Yeseva One', serif;
+    color:#fff;
+    font-size:clamp(2rem, 5vw, 2.6rem);
+    margin-bottom:2.6rem;
+  }
+  .details-title span{ color:var(--gold); }
+
+  .map-block{
+    max-width:560px;
+    margin:2.4rem auto 0;
+    text-align:center;
+  }
+  .map-frame{
+    width:100%;
+    height:220px;
+    border:0;
+    border-radius:18px;
+    box-shadow:0 18px 40px -12px rgba(0,0,0,.35);
+  }
+  .map-link{
+    display:inline-flex;
+    align-items:center;
+    gap:.4rem;
+    margin-top:.9rem;
+    font-size:.85rem;
+    font-weight:700;
+    color:#fff;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.3);
+    padding:.6rem 1.1rem;
+    border-radius:999px;
+    text-decoration:none;
+  }
+
+  /* ---------- RSVP ---------- */
+  .rsvp{
+    padding:5rem 1.5rem 6rem;
+    text-align:center;
+    background:var(--sand);
+    position:relative;
+  }
+  .rsvp h2{
+    font-family:'Yeseva One', serif;
+    font-size:clamp(1.9rem, 5vw, 2.5rem);
+    color:var(--teal-deep);
+    margin-bottom:0.8rem;
+  }
+  .rsvp p.lead{
+    max-width:520px;
+    margin:0 auto 2.6rem;
+    color:#2c4b47;
+    font-size:1.05rem;
+    line-height:1.65;
+  }
+  .rsvp-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:1.1rem;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .btn{
+    flex:1 1 220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.6rem;
+    padding:1.05rem 1.4rem;
+    border-radius:999px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:1.02rem;
+    text-decoration:none;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,0.25);
+  }
+  .btn:hover{ transform:translateY(-3px); }
+  .btn:focus-visible{ outline:3px solid var(--teal-deep); outline-offset:3px; }
+
+  .btn-yes{ background:linear-gradient(135deg, #17b88a, #0f7a72); }
+  .btn-no{ background:linear-gradient(135deg, #ff8a6a, #ff4f93); }
+
+  .btn svg{ width:20px; height:20px; flex-shrink:0; }
+
+  .rsvp-note{
+    margin-top:1.8rem;
+    font-size:0.9rem;
+    color:#5c7d78;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--teal-deep);
+    color:#eaf3f0;
+    text-align:center;
+    padding:2.4rem 1.5rem;
+    font-size:0.95rem;
+  }
+  footer .display{
+    font-size:1.3rem;
+    color:var(--gold);
+    display:block;
+    margin-bottom:0.4rem;
+  }
+
+  /* ---------- LOGIN (PANTALLA DE NOMBRE) ---------- */
+  #login-screen{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:linear-gradient(180deg, #ffd77a 0%, #ffb15e 22%, #ff8a6a 42%, #ff6b6b 58%, #0f7a72 78%, #0a5c5c 100%);
+  }
+  .login-card{
+    position:relative;
+    width:100%;
+    max-width:420px;
+    background:rgba(255,246,231,.98);
+    border-radius:26px;
+    padding:42px 30px 34px;
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+    border:2px dashed rgba(255,111,94,.55);
+  }
+  .login-card .mini-flower{ font-size:2.2rem; display:block; margin-bottom:8px; }
+  .login-card h1{
+    font-family:'Yeseva One', serif;
+    color:var(--teal-deep);
+    font-size:1.55rem;
+    line-height:1.3;
+    margin:4px 0 8px;
+  }
+  .login-card p.sub{
+    font-size:.92rem;
+    color:#4a6a66;
+    line-height:1.5;
+    margin-bottom:26px;
+  }
+  .login-field{ text-align:left; margin-bottom:20px; }
+  .login-field .lbl{
+    display:block;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:8px;
+  }
+  .login-field input{
+    width:100%;
+    padding:14px 16px;
+    border-radius:14px;
+    border:2px solid #e6d3ac;
+    background:#fff;
+    font-family:'Quicksand', sans-serif;
+    font-size:1.05rem;
+    font-weight:600;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .login-field input:focus{ border-color:var(--coral); box-shadow:0 0 0 4px rgba(255,111,94,.15); }
+  .login-field input::placeholder{ color:#c9b48b; font-weight:500; }
+
+  .login-btn{
+    width:100%;
+    border:none;
+    cursor:pointer;
+    padding:15px 20px;
+    border-radius:999px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    color:#fff;
+    background:linear-gradient(135deg, var(--coral), var(--pink));
+    box-shadow:0 12px 24px rgba(255,79,147,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .login-btn:hover{ transform:translateY(-2px); }
+  .login-error{
+    min-height:18px;
+    margin-top:10px;
+    font-size:.8rem;
+    font-weight:600;
+    color:var(--pink);
+  }
+
+  #main-content{ display:none; }
+</style>
+</head>
+<body>
+
+  <section id="login-screen">
+    <div class="login-card">
+      <span class="mini-flower">🌺</span>
+      <h1>Aloha!<br>Bienvenido a mis XV años</h1>
+      <p class="sub">Escribe tu nombre para abrir tu invitación personalizada</p>
+      <div class="login-field">
+        <span class="lbl">Tu nombre completo</span>
+        <input type="text" id="guestName" placeholder="Ej. María López" maxlength="60" autocomplete="off">
+      </div>
+      <button class="login-btn" id="enterBtn">Ver mi invitación 🌴</button>
+      <div class="login-error" id="loginError"></div>
+    </div>
+  </section>
+
+  <div id="main-content">
+
+  <section class="hero">
+    <div class="sun"></div>
+    <div class="flower" style="top:18%; left:12%;">🌺</div>
+    <div class="flower" style="top:30%; right:14%; animation-delay:1.2s;">🌴</div>
+    <div class="flower" style="top:12%; right:28%; animation-delay:2.4s;">🌸</div>
+    <div class="flower" style="top:40%; left:24%; animation-delay:3s;">🌺</div>
+
+    <div class="eyebrow">Aloha, se celebran mis</div>
+    <h1 class="display">XV Años</h1>
+    <div class="sub">Natasha Anyelina<br>Castillo Portillo</div>
+    <div class="aloha-tag">Fiesta hawaiana en la playa · Glendy Beach</div>
+
+    <div class="palm palm-left">🌴</div>
+    <div class="palm palm-right">🌴</div>
+    <div class="waves"></div>
+
+    <div class="scroll-hint">↓</div>
+  </section>
+
+  <section class="invite">
+    <div class="kicker">Mahalo por ser parte de mi historia</div>
+    <p>Con el corazón lleno de alegría, quiero invitarte a celebrar mis quince años frente al mar, en el rancho <b>Glendy Beach</b>, desde el sábado 25 de julio a las 5:00 pm hasta el domingo 26 de julio, rodeada de las personas que más quiero.</p>
+    <p>Ponte tu mejor atuendo playero o hawaiano: flores, colores vivos y muchas ganas de bailar. ¡Será una fiesta inolvidable bajo el cielo de la Costa del Sol!</p>
+    <div class="lei-divider">
+      <span>✿</span><span>❀</span><span>✿</span><span>❀</span><span>✿</span><span>❀</span><span>✿</span>
+    </div>
+  </section>
+
+  <section class="details">
+    <h2 class="details-title">Detalles de la <span>celebración</span></h2>
+    <div class="details-grid">
+      <div class="card">
+        <span class="icon">📅</span>
+        <h3>Fecha</h3>
+        <p>Sábado 25 de julio, 5:00 pm<br>hasta domingo 26 de julio</p>
+        <span class="tag">No faltes</span>
+      </div>
+      <div class="card">
+        <span class="icon">🏝️</span>
+        <h3>Lugar</h3>
+        <p>Rancho <b>Glendy Beach</b><br>Playa Amatecampo, La Paz,<br>San Luis Talpa · Costa del Sol</p>
+        <span class="tag">Ambiente frente al mar</span>
+      </div>
+      <div class="card">
+        <span class="icon">👙</span>
+        <h3>Vestimenta</h3>
+        <p>Temática hawaiana:<br>flores, colores y frescura</p>
+        <span class="tag">Aloha style</span>
+      </div>
+    </div>
+
+    <div class="map-block">
+      <iframe class="map-frame" loading="lazy" title="Ubicación Glendy Beach"
+        src="https://www.google.com/maps?q=Playa+Amatecampo,+La+Paz,+San+Luis+Talpa,+El+Salvador&output=embed">
+      </iframe>
+      <a class="map-link" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Playa%20Amatecampo%2C%20La%20Paz%2C%20San%20Luis%20Talpa%2C%20El%20Salvador">
+        🗺️ Abrir ubicación en Google Maps
+      </a>
+    </div>
+  </section>
+
+  <section class="rsvp">
+    <h2>¿Nos acompañas?</h2>
+    <p class="lead">Confirma tu asistencia escribiéndole a Natasha por WhatsApp. ¡Tu respuesta nos ayuda a preparar todo con mucho cariño!</p>
+
+    <div class="rsvp-buttons">
+      <a class="btn btn-yes" id="btnYes" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4C6.8 7.6 6 8.3 6 9.8c0 1.5 1.1 3 1.3 3.2.1.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.6.8.3 1.5.2 2-.1.6-.4 1.9-1.2 2.2-1.7.3-.5.3-.9.2-1-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5c1.5.8 3.3 1.3 5.2 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.2 1 1-3.1-.2-.3C3.7 15 3.2 13.5 3.2 12c0-4.8 3.9-8.7 8.7-8.7s8.7 3.9 8.7 8.7-3.8 9.2-8.6 9.2z"/></svg>
+        ¡Sí, ahí estaré!
+      </a>
+      <a class="btn btn-no" id="btnNo" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4C6.8 7.6 6 8.3 6 9.8c0 1.5 1.1 3 1.3 3.2.1.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.6.8.3 1.5.2 2-.1.6-.4 1.9-1.2 2.2-1.7.3-.5.3-.9.2-1-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5c1.5.8 3.3 1.3 5.2 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.2 1 1-3.1-.2-.3C3.7 15 3.2 13.5 3.2 12c0-4.8 3.9-8.7 8.7-8.7s8.7 3.9 8.7 8.7-3.8 9.2-8.6 9.2z"/></svg>
+        No podré asistir
+      </a>
+    </div>
+    <p class="rsvp-note">Al tocar el botón se abrirá WhatsApp con un mensaje ya escrito para Natasha.</p>
+  </section>
+
+  <footer>
+    <span class="display">Mahalo!</span>
+    Con mucho cariño, te espera Natasha 🌺
+  </footer>
+
+  </div><!-- /#main-content -->
+
+<script>
+  const phone = "50375816871"; // +503 7581 6871
+
+  function buildMessages(name){
+    return {
+      yes: `¡Hola Natasha! 🌺 Soy ${name} y confirmo que SÍ asistiré a tu fiesta de XV años, el sábado 25 de julio a las 5:00 pm en el rancho Glendy Beach, Playa Amatecampo, Costa del Sol. ¡Nos vemos ahí! 🌴`,
+      no: `Hola Natasha, soy ${name}. Te escribo para avisarte que lamentablemente NO podré asistir a tu fiesta de XV años el 25 y 26 de julio en Glendy Beach. ¡Felicidades de todas formas! 💐`
+    };
+  }
+
+  const loginScreen = document.getElementById('login-screen');
+  const mainContent = document.getElementById('main-content');
+  const nameInput   = document.getElementById('guestName');
+  const enterBtn    = document.getElementById('enterBtn');
+  const loginError  = document.getElementById('loginError');
+  const btnYes      = document.getElementById('btnYes');
+  const btnNo       = document.getElementById('btnNo');
+
+  function enterInvitation(){
+    const raw = nameInput.value.trim();
+    if(raw.length < 2){
+      loginError.textContent = "Por favor escribe tu nombre para continuar 🌺";
+      nameInput.focus();
+      return;
+    }
+    const name = raw.replace(/\s+/g, ' ');
+    const msgs = buildMessages(name);
+
+    btnYes.href = `https://wa.me/${phone}?text=${encodeURIComponent(msgs.yes)}`;
+    btnNo.href  = `https://wa.me/${phone}?text=${encodeURIComponent(msgs.no)}`;
+
+    loginScreen.style.display = 'none';
+    mainContent.style.display = 'block';
+    window.scrollTo(0,0);
+  }
+
+  enterBtn.addEventListener('click', enterInvitation);
+  nameInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') enterInvitation();
+  });
+</script>
+
+</body>
+</html>
